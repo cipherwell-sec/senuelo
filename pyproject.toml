@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "senuelo"
+version = "0.2.2"
+description = "Detecta dominios que suplantan marcas en Latinoamérica: señuelos en español, por país, con riesgo explicado."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Cipherwell" }]
+keywords = ["osint", "phishing", "typosquatting", "brand-protection", "latam", "dns"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Information Technology",
+  "Natural Language :: Spanish",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+dependencies = ["dnstwist>=20250130", "dnspython>=2.6", "idna>=3.7", "rich>=13.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/cipherwell-sec/senuelo"
+Issues = "https://github.com/cipherwell-sec/senuelo/issues"
+
+[project.scripts]
+senuelo = "senuelo.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/senuelo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

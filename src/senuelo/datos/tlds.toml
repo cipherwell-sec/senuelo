@@ -1,0 +1,24 @@
+# Terminaciones que se prueban con la marca exacta (marca.<tld>).
+
+# Donde se combinan también las palabras señuelo (además del TLD propio y los del país).
+principales = ["com"]
+
+# Genéricas habituales.
+genericos = [
+  "com", "net", "org", "info", "biz", "co", "me", "io", "app", "dev", "lat", "digital",
+  "website", "tech", "pro", "one", "cc", "tv", "ws", "us", "eu", "es",
+]
+
+# Baratas o frecuentes en campañas de abuso. Suman un poco al riesgo.
+abusados = [
+  "xyz", "top", "online", "site", "shop", "store", "click", "link", "live", "vip",
+  "club", "icu", "sbs", "cfd", "cyou", "bond", "buzz", "rest", "fit", "work",
+  "support", "services", "space", "fun", "win", "life", "world", "today",
+  "ga", "gq", "cf", "ml", "tk",
+]
+
+# Segundos niveles bajo los que se registran dominios (para separar marca y TLD).
+segundo_nivel = [
+  "com", "net", "org", "gob", "gov", "gub", "gouv", "edu", "co", "ac", "mil", "nom", "info",
+  "web", "fin", "med", "ltda", "biz", "ind", "or", "go", "fi", "sa", "ed",
+]

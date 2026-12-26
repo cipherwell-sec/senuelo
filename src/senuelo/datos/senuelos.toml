@@ -1,0 +1,196 @@
+# Diccionario de señuelos de Señuelo (Cipherwell)
+#
+# Palabras que acompañan a una marca en dominios de phishing en español.
+# Reglas para contribuir:
+#   · minúsculas, sin acentos ni ñ (así se registran la gran mayoría de los dominios)
+#   · una sola idea por palabra; las combinaciones las arma la herramienta
+#   · lo que solo se entiende en un país va en [pais.xx], no en [comun]
+#
+# peso: qué tan típica del fraude es la categoría (suma al riesgo).
+#   3 = pide dinero o credenciales · 2 = pretexto habitual · 1 = genérica
+# lugar: nombres del país. Siempre pesan 2, porque también los usan filiales reales.
+
+[comun.acceso]
+peso = 3
+palabras = [
+  "acceso", "ingreso", "ingresar", "login", "cuenta", "micuenta", "clave",
+  "token", "verificar", "verificacion", "validar", "validacion",
+  "actualizar", "actualizacion", "confirmar", "seguridad", "seguro",
+  "sesion", "iniciarsesion", "desbloqueo", "desbloquear", "reactivar",
+]
+
+[comun.pagos]
+peso = 3
+palabras = [
+  "pago", "pagos", "pagar", "cobro", "cobranza", "factura", "facturas",
+  "facturacion", "recibo", "transferencia", "reembolso", "devolucion",
+  "saldo", "adeudo",
+  "cargo", "cargos",
+]
+
+[comun.banca]
+peso = 3
+palabras = [
+  "banca", "bancaenlinea", "credito", "creditos", "prestamo", "prestamos",
+  "tarjeta", "inversion", "inversiones",
+  "banco", "sucursalvirtual", "cupo", "cuentas", "movil", "personas", "particulares",
+]
+
+[comun.soporte]
+peso = 2
+palabras = [
+  "soporte", "ayuda", "atencion", "atencionaclientes", "servicio",
+  "servicios", "clientes", "cliente", "contacto", "portal", "enlinea",
+  "sucursal", "app",
+  "mi", "virtual", "internet", "aplicacion",
+]
+
+[comun.paqueteria]
+peso = 2
+palabras = ["envio", "envios", "paquete", "paqueteria", "rastreo", "guia", "entrega", "aduana"]
+
+[comun.promociones]
+peso = 2
+palabras = ["promo", "promocion", "promociones", "oferta", "ofertas", "descuentos", "premio", "premios", "regalo", "sorteo", "beneficios", "puntos", "recompensas", "encuesta", "encuestas"]
+
+[comun.empleo]
+peso = 2
+palabras = ["empleo", "empleos", "vacantes", "rh", "nomina", "reclutamiento", "talento", "citas"]
+
+[comun.avisos]
+peso = 3
+palabras = ["aviso", "alerta", "alertas", "notificacion", "notificaciones", "cancelar", "cancelacion", "anular", "bloqueo", "solicitud", "fraude", "fraudes"]
+
+# El fraude en español también se escribe en inglés.
+[comun.ingles]
+peso = 2
+palabras = ["secure", "support", "verify", "update", "help", "service", "bank", "auth", "account", "invest", "capital", "client", "verification", "fraud", "alert", "notify", "confirm", "payment", "helpdesk", "wallet"]
+
+[comun.proveedores]
+peso = 2
+palabras = ["proveedores", "compras", "ventas", "cotizacion", "pedidos", "licitaciones"]
+
+[comun.corporativo]
+peso = 1
+palabras = ["grupo", "corporativo", "oficial", "online", "web", "tienda", "latam", "empresas", "digital", "negocios", "contigo"]
+
+# ---------------------------------------------------------------- por país
+
+[pais.mx]
+nombre = "México"
+tlds = ["com.mx", "mx"]
+peso = 3
+palabras = ["sat", "cfdi", "spei", "rfc", "curp", "infonavit", "imss", "tenencia", "buenfin"]
+lugar = ["mexico", "mx"]
+
+[pais.co]
+nombre = "Colombia"
+tlds = ["com.co", "co"]
+peso = 3
+palabras = ["dian", "pse", "nequi", "daviplata", "soat", "multas", "simit"]
+lugar = ["colombia", "co"]
+
+[pais.ar]
+nombre = "Argentina"
+tlds = ["com.ar", "ar"]
+peso = 3
+palabras = ["arca", "afip", "anses", "cbu", "cvu", "monotributo", "homebanking"]
+lugar = ["argentina", "ar"]
+
+[pais.pe]
+nombre = "Perú"
+tlds = ["com.pe", "pe"]
+peso = 3
+palabras = ["sunat", "yape", "plin", "reniec", "essalud", "bono"]
+lugar = ["peru", "pe"]
+
+[pais.cl]
+nombre = "Chile"
+tlds = ["cl"]
+peso = 3
+palabras = ["sii", "rut", "webpay", "transbank", "bono", "tag"]
+lugar = ["chile", "cl"]
+
+[pais.ec]
+nombre = "Ecuador"
+tlds = ["com.ec", "ec"]
+peso = 3
+palabras = ["sri", "iess", "deuna"]
+lugar = ["ecuador", "ec"]
+
+[pais.gt]
+nombre = "Guatemala"
+tlds = ["com.gt", "gt"]
+peso = 3
+palabras = ["sat", "fel", "nit", "igss"]
+lugar = ["guatemala", "gt"]
+
+[pais.cr]
+nombre = "Costa Rica"
+tlds = ["co.cr", "cr"]
+peso = 3
+palabras = ["sinpe", "hacienda", "ccss", "marchamo"]
+lugar = ["costarica", "cr"]
+
+[pais.pa]
+nombre = "Panamá"
+tlds = ["com.pa", "pa"]
+peso = 3
+palabras = ["yappy", "dgi", "css"]
+lugar = ["panama", "pa"]
+
+[pais.do]
+nombre = "República Dominicana"
+tlds = ["com.do", "do"]
+peso = 3
+palabras = ["dgii", "ncf", "tss"]
+lugar = ["dominicana", "rd"]
+
+[pais.uy]
+nombre = "Uruguay"
+tlds = ["com.uy", "uy"]
+peso = 3
+palabras = ["dgi", "bps", "sucive"]
+lugar = ["uruguay", "uy"]
+
+[pais.bo]
+nombre = "Bolivia"
+tlds = ["com.bo", "bo"]
+peso = 3
+palabras = ["sin", "qr", "bono"]
+lugar = ["bolivia", "bo"]
+
+[pais.py]
+nombre = "Paraguay"
+tlds = ["com.py", "py"]
+peso = 3
+palabras = ["dnit", "sipap", "ips"]
+lugar = ["paraguay", "py"]
+
+[pais.ve]
+nombre = "Venezuela"
+tlds = ["com.ve", "ve"]
+peso = 3
+palabras = ["seniat", "pagomovil", "patria", "bono"]
+lugar = ["venezuela", "ve"]
+
+[pais.sv]
+nombre = "El Salvador"
+tlds = ["com.sv", "sv"]
+peso = 3
+palabras = ["dte", "isss", "transfer365"]
+lugar = ["elsalvador", "sv"]
+
+[pais.hn]
+nombre = "Honduras"
+tlds = ["com.hn", "hn"]
+peso = 3
+palabras = ["sar", "ihss"]
+lugar = ["honduras", "hn"]
+
+[pais.ni]
+nombre = "Nicaragua"
+tlds = ["com.ni", "ni"]
+peso = 3
+palabras = ["dgi", "inss"]
+lugar = ["nicaragua", "ni"]

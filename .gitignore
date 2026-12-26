@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Resultados de análisis: pueden ser de clientes y nunca van al repositorio.
+resultados/
+*.senuelo.json
+/*.html
+/*.json
+/*.csv
+/*.txt

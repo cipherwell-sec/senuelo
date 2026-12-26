@@ -1,0 +1,16 @@
+Señuelo
+Copyright 2026 Cipherwell
+
+Este producto usa dnstwist (Marcin Ulikowski, Apache-2.0) para generar las
+variantes tipográficas. dnstwist se instala como dependencia; su código no se
+distribuye aquí.
+
+Al ejecutarse descarga dos listas públicas, que no se distribuyen aquí:
+hagezi/nrd (GPL-3.0) y Phishing.Database (MIT).
+
+Las fuentes de src/senuelo/datos/fuentes (Fraunces, Inter, IBM Plex Mono) se
+distribuyen bajo la SIL Open Font License 1.1. Cada licencia está junto a su fuente.
+
+La licencia Apache-2.0 cubre el código y el diccionario. No cubre el nombre ni el
+logotipo de Cipherwell: si publicas una versión modificada, quítalos del banner
+y del informe HTML.

@@ -1,0 +1,46 @@
+# Las acciones se fijan por SHA de commit: una etiqueta se puede mover, un SHA no.
+# Dependabot (.github/dependabot.yml) mantiene estos SHA actualizados.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    name: ${{ matrix.sistema }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.sistema }}-latest
+    defaults:
+      run:
+        shell: bash # también en Windows, para que los comandos sean los mismos
+    strategy:
+      fail-fast: false
+      matrix:
+        sistema: [ubuntu]
+        python: ["3.11", "3.13", "3.14"]
+        include:
+          - { sistema: windows, python: "3.11" }
+          - { sistema: windows, python: "3.14" }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python }}
+      # Sin -e: el último paso comprueba así que el paquete instalado lleva su diccionario.
+      - name: Instalar
+        run: pip install '.[dev]'
+      - name: Pruebas (sin red)
+        run: python -m pytest -q
+      - name: El comando instalado arranca
+        run: senuelo empresa.com.mx --solo-lista --sin-banner > /dev/null

@@ -1,0 +1,48 @@
+# Dónde se publica gratis una página, y qué servicios se ignoran.
+
+# Cada nombre bajo estos sufijos es de una persona distinta: «empresa-login.vercel.app»
+# se trata como un dominio completo, igual que si fuera «empresa-login.com».
+sufijos = [
+  "vercel.app", "netlify.app", "pages.dev", "web.app", "firebaseapp.com", "github.io", "gitlab.io",
+  "lovable.app", "replit.app", "repl.co", "surge.sh", "onrender.com", "herokuapp.com", "fly.dev",
+  "up.railway.app", "zeabur.app", "glitch.me", "azurewebsites.net", "framer.app", "webflow.io",
+  "weebly.com", "wixsite.com", "wordpress.com", "blogspot.com", "mystrikingly.com", "square.site",
+  "godaddysites.com", "jimdosite.com", "my.canva.site", "carrd.co", "webador.com", "brizy.site",
+  "tiiny.site", "softr.app", "bubbleapps.io", "typedream.app", "ghost.io", "myshopify.com", "webcindario.com",
+  "000webhostapp.com", "infinityfreeapp.com", "hstn.me", "zya.me", "iceiy.com", "liveblog365.com",
+  "vastserve.com", "pantheonsite.io", "temporary.site", "duckdns.org", "ddns.net", "hopto.org",
+  "localhost.run", "localto.net", "ngrok-free.app", "trycloudflare.com",
+  "appspot.com", "weeblysite.com", "wixstudio.com", "workers.dev", "r2.dev", "amplifyapp.com", "ondigitalocean.app",
+  "azurestaticapps.net", "gitbook.io", "yolasite.com", "jimdofree.com", "framer.website", "framer.ai", "replit.dev",
+  "csb.app", "codeanyapp.com", "bitbucket.io", "webwave.dev", "myportfolio.com", "moonfruit.com", "tripod.com",
+  "atwebpages.com", "mypressonline.com", "ihostfull.com", "byethost7.com", "byethost9.com", "eu5.net", "freecluster.eu",
+  "hyperphp.com", "rf.gd", "hostfree.pw", "cu.ma", "serv00.net", "mybluehost.me", "temp-site.link", "temporary.link",
+  "preview-domain.com", "page.link", "ngrok.io", "serveo.net", "sytes.net", "zapto.org", "serveirc.com", "myvnc.com",
+  "servehttp.com", "serveftp.com", "redirectme.net", "crabdance.com", "us.kg", "eu.org",
+  "blogspot.com.ar", "blogspot.com.co", "blogspot.com.br", "blogspot.com.es", "blogspot.mx", "blogspot.pe", "blogspot.cl",
+  "3utilities.com", "myftp.org", "myftp.biz", "bounceme.net", "servegame.com", "ddnsking.com", "freedynamicdns.org",
+  "gotdns.ch", "onthewifi.com", "viewdns.net", "webhop.me", "zz.com.ve",
+  "co.com", "us.com", "gr.com", "sa.com", "za.com", "uk.com", "eu.com", "ru.com", "br.com", "mex.com",
+]
+
+# Contestan «no existe» cuando el nombre está libre: basta el DNS, sin visitar nada.
+por_dns = ["pages.dev", "azurewebsites.net", "fly.dev"]
+
+# Hay que pedir la página para saber si el nombre está en uso (solo con --web).
+por_web = [
+  "vercel.app", "netlify.app", "web.app", "github.io", "lovable.app", "replit.app", "surge.sh",
+  "onrender.com", "weebly.com", "blogspot.com", "webflow.io", "framer.app", "godaddysites.com",
+]
+
+# Palabras con las que se prueba cada plataforma, solas y a cada lado de la marca.
+palabras = [
+  "login", "acceso", "app", "banco", "credito", "creditos", "prestamos", "pagos", "portal", "virtual",
+  "online", "seguridad", "soporte", "clientes", "personas", "bono", "promo", "verificacion", "web", "mi",
+]
+
+# Servicios que ponen el dominio del cliente dentro del suyo. Aparecen en certificados y no son suplantación.
+intermediarios = [
+  "mcas.ms", "mcas-gov.ms", "mcas-df.ms", "admin-mcas.ms", "admin-mcas-df.ms", "sharepoint.com", "onmicrosoft.com",
+  "service-now.com", "okta.com", "atlassian.net", "zendesk.com", "myworkdayjobs.com", "amazonaws.com",
+  "cloudfront.net", "azurefd.net", "azure-api.net", "akamaized.net", "edgekey.net", "edgesuite.net", "acquia-sites.com",
+]

@@ -1,0 +1,47 @@
+# Quién recibe el correo de un dominio, según el final del nombre de su MX.
+
+# Filtros de seguridad que se ponen delante del buzón.
+[filtros]
+"Hornetsecurity" = ["hornetsecurity.com", "antispameurope.com", "spamina.com", "everycloudtech.com"]
+"Proofpoint" = ["pphosted.com", "ppe-hosted.com"]
+"Mimecast" = ["mimecast.com", "mimecast.co.za", "mimecast-offshore.com"]
+"Barracuda" = ["barracudanetworks.com"]
+"Cisco Secure Email" = ["iphmx.com", "etd.cisco.com"]
+"Trend Micro" = ["tmes.trendmicro.com", "tmes.trendmicro.eu", "hes.trendmicro.com", "hes.trendmicro.eu"]
+"Sophos" = ["hydra.sophos.com", "ctr.sophos.com"]
+"Symantec Email Security" = ["messagelabs.com"]
+"Forcepoint" = ["mailcontrol.com"]
+"Fortinet FortiMail" = ["fortimailcloud.com", "fortimail.com"]
+"Cloudflare Email Security" = ["cf-emailsecurity.net", "mxrecord.io", "mxrecord.mx"]
+"Trellix" = ["fireeyecloud.com"]
+"N-able Mail Assure" = ["antispamcloud.com", "spamexperts.com", "spamexperts.net", "spamexperts.eu"]
+"SpamTitan" = ["spamtitan.com"]
+"AppRiver" = ["arsmtp.com"]
+"MailRoute" = ["mroute.net", "mailroute.net"]
+"SpamHero" = ["spamhero.com", "spamhero.net"]
+"Retarus" = ["retarus.com"]
+
+# Servicios donde viven los buzones, o que solo reenvían.
+[buzones]
+"Microsoft 365" = ["mail.protection.outlook.com", "mx.microsoft"]
+"Google Workspace" = ["google.com", "googlemail.com"]
+"Zoho Mail" = ["zoho.com", "zoho.eu", "zoho.in", "zohomail.com"]
+"GoDaddy" = ["secureserver.net"]
+"Hostinger" = ["hostinger.com"]
+"Titan" = ["titan.email"]
+"Namecheap" = ["privateemail.com", "registrar-servers.com", "jellyfish.systems"]
+"IONOS" = ["ionos.com", "ionos.mx", "ionos.es", "1and1.com"]
+"Rackspace" = ["emailsrvr.com"]
+"Amazon" = ["amazonaws.com"]
+"iCloud" = ["mail.icloud.com"]
+"Proton Mail" = ["protonmail.ch"]
+"Fastmail" = ["messagingengine.com"]
+"Yandex" = ["yandex.net"]
+"Cloudflare Email Routing" = ["mx.cloudflare.net"]
+"ImprovMX" = ["improvmx.com"]
+"Forward Email" = ["forwardemail.net"]
+
+# Aquí cada cliente tiene su propio nombre de servidor: si dos dominios lo comparten, son del mismo dueño.
+# En los demás, todos los clientes comparten servidor y eso no dice nada.
+[identifica]
+sufijos = ["mail.protection.outlook.com", "mx.microsoft", "iphmx.com", "ess.barracudanetworks.com"]
