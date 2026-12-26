@@ -9,6 +9,7 @@ import os
 import pickle
 import subprocess
 import sys
+from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -18,7 +19,7 @@ import pytest
 from rich.console import Console
 
 from senuelo import analisis as recorrido
-from senuelo import certificados, correo, crtsh, exportar, listas, plataformas, web
+from senuelo import certificados, correo, crtsh, exportar, listas, plataformas, registro, web
 from senuelo.analisis import Analisis, Fuente, Opciones
 from senuelo.cli import main
 from senuelo.dominio import DominioInvalido, a_ascii, a_unicode, datos, intermediario, leer_objetivo, limpio, plataforma, registrable, separar
@@ -757,6 +758,30 @@ def test_recorrido_junta_todas_las_fuentes(monkeypatch):
     assert not por["empresa-cosarara.top"].reportado and por["empresa-cosarara.top"].en_certificados
     f = {x.nombre: x for x in a.fuentes}
     assert "3 coincidencias" in f["Phishing reportado"].detalle and "1 que vieron otras fuentes ya no existen" in f["DNS"].detalle
+
+
+@pytest.mark.parametrize("estados, espera", [
+    (["ok", "sin_servidor"], "ok"), (["no_encontrado"], "ok"), (["sin_fecha"], "ok"), (["ok", "error"], "parcial"),
+    (["no_encontrado", "error"], "parcial"), (["error"], "caida"), (["error", "sin_servidor"], "caida"), (["sin_servidor"], "omitida")])
+def test_el_registro_solo_falla_si_nadie_contesta(estados, espera):
+    assert recorrido._fuente_registro(Counter(estados), 0).estado == espera
+
+
+_SIN_WHOIS = "domain: MX\nstatus: ACTIVE\n"
+
+
+@pytest.mark.parametrize("catalogo, respuesta, espera", [(True, None, "error"), (True, "", "error"), (False, _SIN_WHOIS, "error"), (True, _SIN_WHOIS, "sin_servidor")])
+def test_sin_respuesta_no_es_un_pais_sin_consulta(monkeypatch, catalogo, respuesta, espera):
+    def bajar(*_):
+        if not catalogo:
+            raise OSError
+        return {"services": [[["com"], ["https://rdap.example/"]]]}
+
+    monkeypatch.setattr(registro, "bajar_json", bajar)
+    c = Consultor()
+    monkeypatch.setattr(c, "_whois_crudo", lambda *_: respuesta)
+    c.preparar(["empresa.com.mx"])
+    assert c.uno("empresa.com.mx").estado == espera
 
 
 # ------------------------------------------------------------ cli

@@ -82,21 +82,25 @@ class Consultor:
     def __init__(self):
         self._rdap: dict[str, str] = {}
         self._whois: dict[str, str] = {}
+        self._sin_saber: set[str] = set()  # IANA no contestó: no es lo mismo que no tener consulta pública
         self._turnos: dict[str, tuple[threading.Lock, list[float]]] = {}
         self._fallas: dict[str, int] = {}
         self._cerrojo = threading.Lock()
 
     def preparar(self, dominios: list[str]) -> None:
+        catalogo = True
         try:
             for tlds, urls in bajar_json("https://data.iana.org/rdap/dns.json")["services"]:
                 for t in tlds:
                     self._rdap[t] = next((u for u in urls if u.startswith("https")), urls[0])
         except Exception:
-            pass  # sin catálogo RDAP todavía queda WHOIS
+            catalogo = False  # todavía queda WHOIS
         for cc in {d.rsplit(".", 1)[-1] for d in dominios} - set(self._rdap):
-            m = re.search(r"^(?:refer|whois):[ \t]*(\S+)", self._whois_crudo("whois.iana.org", cc) or "", re.M)
-            if m:
+            texto = self._whois_crudo("whois.iana.org", cc)
+            if m := re.search(r"^(?:refer|whois):[ \t]*(\S+)", texto or "", re.M):
                 self._whois[cc] = m[1]
+            elif not (texto and catalogo):
+                self._sin_saber.add(cc)
 
     @staticmethod
     def _whois_crudo(servidor: str, pregunta: str, espera: float = 8) -> str | None:
@@ -129,7 +133,7 @@ class Consultor:
             return Registro("no_aplica")  # la fecha sería la de la plataforma, no la de la página
         servidor = self._rdap.get(cc) or self._whois.get(cc)
         if not servidor:
-            return Registro("sin_servidor")
+            return Registro("error" if cc in self._sin_saber else "sin_servidor")
         if self._fallas.get(servidor, 0) >= 4:
             return Registro("error")  # nos está limitando: insistir solo empeora
         if cc in self._rdap:

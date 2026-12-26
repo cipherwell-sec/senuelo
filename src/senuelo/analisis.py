@@ -183,6 +183,22 @@ def _recortar(nuevos: dict[str, Variante], reportados: set[str], tope: int = 150
     return out, sum(veces[registrable(d)] == 0 for d in nuevos)
 
 
+def _fuente_registro(n: Counter, fuera: int) -> Fuente:
+    """«No existe» y «sin fecha» también son respuestas: solo es falla si nadie contestó."""
+    partes = [f"{n['ok']} con fecha de alta"]
+    for estado, texto in (("sin_fecha", "sin fecha publicada"), ("no_encontrado", "sin aparecer en el registro"),
+                          ("sin_servidor", "en países sin consulta pública"), ("error", "sin respuesta")):
+        if n[estado]:
+            partes.append(f"{n[estado]} {texto}")
+    if fuera > 0:
+        partes.append(f"{fuera} de menor puntaje sin consultar")
+    if n["ok"] + n["sin_fecha"] + n["no_encontrado"]:
+        estado = "parcial" if n["error"] else "ok"
+    else:
+        estado = "caida" if n["error"] else "omitida"
+    return Fuente("RDAP y WHOIS", estado, "; ".join(partes))
+
+
 def _fuentes(a: Analisis, huellas, servicio: str, ct, recorte: int, registros, elegidos: int,
              lista, en_lista: int, recientes, ya_no_existen: int, sin_revisar: list[str]) -> list[Fuente]:
     out = []
@@ -195,19 +211,8 @@ def _fuentes(a: Analisis, huellas, servicio: str, ct, recorte: int, registros, e
         detalle += f"; {incompletos} con web o correo sin comprobar"
     out.append(Fuente("DNS", "parcial" if dudas or incompletos else "ok", detalle))
 
-    n = Counter(r.estado for r in registros.values())
-    partes = [f"{n['ok']} con fecha de alta"]
-    if n["sin_fecha"]:
-        partes.append(f"{n['sin_fecha']} sin fecha publicada")
-    if n["sin_servidor"]:
-        partes.append(f"{n['sin_servidor']} en países sin consulta pública")
-    if n["error"]:
-        partes.append(f"{n['error']} sin respuesta")
     fuera = sum(h.nivel != "propio" and not plataforma(h.dominio) for h in a.hallazgos) - elegidos
-    if fuera > 0:
-        partes.append(f"{fuera} de menor puntaje sin consultar")
-    estado = "ok" if n["ok"] and not n["error"] else ("parcial" if n["ok"] else "caida")
-    out.append(Fuente("RDAP y WHOIS", estado, "; ".join(partes)))
+    out.append(_fuente_registro(Counter(r.estado for r in registros.values()), fuera))
 
     if ct.estado in ("ok", "copia"):
         detalle = f"{len(ct.vistos):,} nombres con la marca" + (f"; {recorte} sitios sin revisar por volumen" if recorte > 0 else "") + (f". {ct.detalle}" if ct.detalle else "")

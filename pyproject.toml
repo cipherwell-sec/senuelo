@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "senuelo"
-version = "0.2.2"
+version = "0.2.3"
 description = "Detecta dominios que suplantan marcas en Latinoamérica: señuelos en español, por país, con riesgo explicado."
 readme = "README.md"
 requires-python = ">=3.11"
